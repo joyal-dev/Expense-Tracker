@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h2>Expense Tracker</h2>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="date">
+            </div>
+
+            <div class="form-group">
+                <label>Amount</label>
+                <input type="number" id="amount" placeholder="Enter amount">
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label>Category</label>
+                    <a href="#" id="manageCategories">Manage</a>
+                </div>
+                <select id="category"></select>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="newCategory" placeholder="Add custom category">
+                <button id="addCategoryBtn">Add</button>
+            </div>
+
+            <button id="addExpenseBtn">Add Expense</button>
+
+            <h3>Total: ₹<span id="total">0</span></h3>
+        </div>
+
+        <div class="right-panel">
+            <div class="top-actions">
+                <button id="resetBtn" title="Reset Expenses">Reset</button>
+            </div>
+            <div class="filter-group">
+                <label>View Expenses For</label>
+                <select id="filter">
+                    <option value="all">Total History</option>
+                    <option value="week">Past 7 Days</option>
+                    <option value="month">Past 30 Days</option>
+                    <option value="year">Past Year</option>
+                </select>
+            </div>
+            <canvas id="expenseChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Reset Modal -->
+    <div id="resetModal" class="modal">
+        <div class="modal-content glass">
+            <h2 id="modalTitle">Reset Expenses</h2>
+            <div id="timeframeOptions" class="options-grid">
+                <button class="opt-btn" data-time="today">Today's Expenses</button>
+                <button class="opt-btn" data-time="week">This Week's Expenses</button>
+                <button class="opt-btn" data-time="month">This Month's Expenses</button>
+                <button class="opt-btn" data-time="all">Entire History</button>
+            </div>
+            <div id="confirmSection" class="confirm-section hidden">
+                <p>Are you sure you want to delete <br><span id="timeframeLabel"></span>?</p>
+                <div class="confirm-actions">
+                    <button id="cancelReset">No, Keep Them</button>
+                    <button id="executeReset" class="danger">Yes, Delete</button>
+                </div>
+            </div>
+            <button id="closeModal">Close</button>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content glass">
+            <h2>Manage Categories</h2>
+            <div id="categoryList" class="category-list">
+                <!-- Categories will be injected here -->
+            </div>
+            <button id="closeCategoryModal">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

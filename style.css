@@ -1,0 +1,354 @@
+/* Global Styles */
+body {
+    min-width: 800px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    background: radial-gradient(circle at top left, #1e293b, #0f172a);
+    overflow-x: hidden;
+    color: #f8fafc;
+}
+
+/* Responsive & Centered Container */
+.container {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px;
+    padding: 30px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 95vh;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+    /* Prevent container overflow */
+}
+
+/* Panels */
+.left-panel,
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    /* Allow internal scroll if needed */
+    padding: 10px;
+}
+
+/* Hide scrollbars for cleaner look */
+.left-panel::-webkit-scrollbar,
+.right-panel::-webkit-scrollbar {
+    width: 4px;
+}
+
+.left-panel::-webkit-scrollbar-thumb,
+.right-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.left-panel {
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.right-panel {
+    position: relative;
+    justify-content: space-between;
+}
+
+/* Headers & Labels */
+h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    text-align: center;
+    letter-spacing: -0.025em;
+    background: linear-gradient(to right, #ffffff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h3 {
+    font-size: 1.1rem;
+    margin-top: 20px;
+    text-align: center;
+    color: #f8fafc;
+}
+
+#total {
+    font-weight: 700;
+    color: #6366f1;
+}
+
+label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #94a3b8;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+#manageCategories {
+    font-size: 0.65rem;
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#manageCategories:hover {
+    text-decoration: underline;
+}
+
+/* Category List Styles */
+.category-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin: 20px 0;
+    padding-right: 10px;
+}
+
+.cat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.delete-cat-btn {
+    background: none;
+    border: none;
+    color: #f43f5e;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px;
+    margin: 0;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.delete-cat-btn:hover {
+    background: none;
+    transform: scale(1.2);
+    box-shadow: none;
+}
+
+/* Scrollbar for Category List */
+.category-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.category-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 15px;
+}
+
+input,
+select,
+button {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+input,
+select {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* Remove Arrows from Numeric Input */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Buttons */
+button {
+    background: #6366f1;
+    color: white;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px -3px rgba(99, 102, 241, 0.3);
+}
+
+#addCategoryBtn {
+    margin-top: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+}
+
+#addCategoryBtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Chart & Actions */
+.top-actions {
+    position: absolute;
+    top: -5px;
+    right: 0;
+    z-index: 10;
+}
+
+#resetBtn {
+    width: auto;
+    padding: 5px 12px;
+    font-size: 0.7rem;
+    background: rgba(244, 63, 94, 0.1);
+    color: #f43f5e;
+    border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+#resetBtn:hover {
+    background: #f43f5e;
+    color: white;
+}
+
+.filter-group {
+    margin-bottom: 15px;
+}
+
+canvas {
+    max-height: 220px !important;
+    /* Force fit */
+    width: 100% !important;
+}
+
+/* Modal System */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.opt-btn {
+    padding: 15px 5px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: auto;
+    font-size: 0.8rem;
+}
+
+.confirm-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.danger {
+    background: #f43f5e !important;
+}
+
+.danger:hover {
+    background: #e11d48 !important;
+}
+
+#closeModal {
+    margin-top: 20px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    text-decoration: underline;
+    font-size: 0.8rem;
+}
+
+.hidden {
+    display: none;
+}
+
+select option {
+    background: #1e293b;
+    color: white;
+}

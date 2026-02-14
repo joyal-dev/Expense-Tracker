@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Expense Tracker",
+  "version": "1.0",
+  "description": "Track daily expenses with chart visualization.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"]
+}
